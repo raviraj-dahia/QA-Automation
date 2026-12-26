@@ -3,4 +3,5 @@ __pycache__/
 .venv/
 venv/
 *.png
+!screenshots/test_report.png
 report.html
