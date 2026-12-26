@@ -135,9 +135,11 @@ The Docker execution was successfully verified:
 - Tests passed: 3
 - Tests failed: 0
 
-Screenshots
+## Test Execution Report
 
-Automated Test Execution Report
+The automated login tests were executed successfully using Docker.
+
+![Pytest Test Report](screenshots/test_report.png)
 
 
 
