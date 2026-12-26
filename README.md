@@ -26,7 +26,7 @@ QA-Automation/
 │
 ├── pages/
 │   ├── login_page.py
-│   └── product_page.py
+│   
 │
 ├── tests/
 │   ├── test_login.py
@@ -135,7 +135,7 @@ The Docker execution was successfully verified:
 - Tests passed: 3
 - Tests failed: 0
 
-##Screenshots
+Screenshots
 
 Automated Test Execution Report
 
