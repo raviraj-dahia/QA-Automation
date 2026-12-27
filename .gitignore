@@ -1,7 +1,9 @@
+
+venv/
+.venv/
 __pycache__/
 .pytest_cache/
-.venv/
-venv/
+*.pyc
+report.html
 *.png
 !screenshots/test_report.png
-report.html

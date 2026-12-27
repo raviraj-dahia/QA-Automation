@@ -1,3 +1,4 @@
+
 [
     {
         "username": "standard_user",
@@ -16,5 +17,23 @@
         "password": "secret_sauce",
         "expected": false,
         "expected_message": "Epic sadface: Sorry, this user has been locked out."
+    },
+    {
+        "username": "",
+        "password": "secret_sauce",
+        "expected": false,
+        "expected_message": "Epic sadface: Username is required"
+    },
+    {
+        "username": "standard_user",
+        "password": "",
+        "expected": false,
+        "expected_message": "Epic sadface: Password is required"
+    },
+    {
+        "username": "",
+        "password": "",
+        "expected": false,
+        "expected_message": "Epic sadface: Username is required"
     }
 ]

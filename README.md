@@ -1,152 +1,203 @@
-# QA Automation Framework – E-commerce Website(saucedemo)
+
+# E-Commerce Website QA Automation Framework
 
 ## Project Overview
 
-This project is an automated testing framework for an e-commerce web application using Python, Playwright and Pytest.
+This project is an end-to-end test automation framework for the SauceDemo e-commerce application.
 
-The framework follows the Page Object Model (POM) design pattern to maintain reusable and organized test code.
-
-It also includes GitHub Actions for Continuous Integration (CI), HTML test reports and Docker support.
+It uses Python, Playwright and Pytest to automate important user workflows, including login, product browsing, shopping cart operations, checkout and order completion.
 
 ## Tech Stack
 
-- **Programming Language:** Python 3.12
-- **Automation Tool:** Playwright
-- **Testing Framework:** Pytest
-- **Design Pattern:** Page Object Model (POM)
-- **Version Control:** Git and GitHub
-- **CI/CD:** GitHub Actions
-- **Containerization:** Docker
-- **Test Reports:** Pytest HTML
+- Python 3.12
+- Playwright
+- Pytest
+- Pytest HTML
+- Page Object Model (POM)
+- JSON test data
+- Git and GitHub
+- GitHub Actions CI/CD
+- Docker
 
 ## Project Structure
 
 ```text
-QA-Automation/
-│
+playwright_demo/
 ├── pages/
 │   ├── login_page.py
-│   
-│
+│   ├── product_page.py
+│   ├── cart_page.py
+│   ├── checkout_page.py
+│   └── checkout_overview_page.py
 ├── tests/
 │   ├── test_login.py
-│   └── test_product.py
-│
-├── .github/
-│   └── workflows/
-│       └── tests.yml
-│
+│   ├── test_products.py
+│   ├── test_cart.py
+│   ├── test_checkout.py
+│   └── test_order.py
+├── test_data/
+│   ├── login_data.json
+│   └── checkout_data.json
+├── screenshots/
+├── .github/workflows/tests.yml
 ├── conftest.py
-├── requirements.txt
 ├── pytest.ini
+├── requirements.txt
 ├── Dockerfile
 ├── .dockerignore
 └── README.md
 ```
 
-## Testing Features
+## Test Coverage
 
-- Automated UI testing using Playwright.
-- Page Object Model implementation.
-- Reusable fixtures using Pytest.
-- Data-driven testing with multiple test inputs.
-- Browser automation and element validation.
-- Automated test execution using GitHub Actions.
-- HTML test report generation.
-- Docker-based test execution in a Linux environment.
+### Login
+- Valid login
+- Invalid login
+- Locked user
+- Empty username
+- Empty password
+- Logout
 
-## Installation and Setup
+### Products
+- Product listing
+- Product count
+- Product names and prices
+- Sorting by price
+- Sorting alphabetically
+- Product details
 
-### 1. Clone the repository
+### Shopping Cart
+- Add one product
+- Add multiple products
+- Remove one product
+- Remove all products
+- Cart badge verification
+- Continue shopping
+
+### Checkout
+- Checkout page navigation
+- First name validation
+- Last name validation
+- Postal code validation
+- Valid customer information
+- Cancel checkout
+
+### Order
+- Order overview
+- Product verification
+- Subtotal verification
+- Tax verification
+- Total calculation
+- Complete order
+- Order confirmation
+- Return to products
+
+## Framework Design
+
+The framework follows the Page Object Model.
+
+- Page classes contain locators and reusable actions.
+- Test files contain test scenarios and assertions.
+- JSON files store test data.
+- `conftest.py` manages the browser fixture.
+- Pytest executes the tests and generates reports.
+
+## Installation
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/raviraj-dahia/QA-Automation.git
 cd QA-Automation
 ```
 
-### 2. Install dependencies
+Create a virtual environment:
+
+```bash
+python -m venv venv
+```
+
+Activate it on Windows:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Install Playwright browser
+Install Chromium:
 
 ```bash
 python -m playwright install chromium
 ```
 
-### 4. Run tests
+## Run Tests
+
+Run the complete test suite:
 
 ```bash
-pytest -v
+pytest
 ```
 
-### 5. Generate HTML report
+Run a specific module:
 
 ```bash
-pytest -v --html=report.html --self-contained-html
+pytest tests/test_login.py
+pytest tests/test_products.py
+pytest tests/test_cart.py
+pytest tests/test_checkout.py
+pytest tests/test_order.py
 ```
+
+## HTML Report
+
+Generate an HTML report:
+
+```bash
+pytest --html=report.html --self-contained-html
+```
+
+Open `report.html` in a browser to inspect the test results.
 
 ## Docker Execution
 
-This project supports Docker to execute automated tests in a consistent Linux environment.
-
-### Build Docker image
+Build the Docker image:
 
 ```bash
 docker build -t qa-automation .
 ```
 
-### Run automated tests
-
-```bash
-docker run --rm qa-automation
-```
-
-### Generate and retrieve HTML report
-
-The Docker image is configured to generate an HTML report automatically.
+Run the tests:
 
 ```bash
 docker run --name qa-report qa-automation
+```
+
+Copy the report from the container:
+
+```bash
 docker cp qa-report:/app/report.html ./report.html
 ```
 
-Open `report.html` in a browser to view the test execution results.
+## CI/CD
 
-## Continuous Integration – GitHub Actions
-
-GitHub Actions is configured to execute automated tests when changes are pushed to the main branch.
+GitHub Actions automatically executes the test suite when code is pushed to the main branch or a pull request is opened against main.
 
 The workflow:
-- Sets up Python.
-- Installs project dependencies.
-- Installs Playwright Chromium.
-- Executes Pytest.
-- Generates an HTML report.
-- Uploads the report as a workflow artifact.
+1. Checks out the repository.
+2. Installs Python and dependencies.
+3. Installs Playwright Chromium.
+4. Executes Pytest.
+5. Uploads the HTML report.
 
-## Test Results
+## Application Under Test
 
-The Docker execution was successfully verified:
-
-- Tests collected: 3
-- Tests passed: 3
-- Tests failed: 0
-
-## Test Execution Report
-
-The automated login tests were executed successfully using Docker.
-
-![Pytest Test Report](screenshots/test_report.png)
-
-
-
-## Repository
-
-[GitHub – QA Automation Framework](https://github.com/raviraj-dahia/QA-Automation)
+https://www.saucedemo.com/
 
 ## Author
 
-QA Automation Project – Python | Playwright | Pytest | Docker | GitHub Actions
+QA Automation Portfolio Project

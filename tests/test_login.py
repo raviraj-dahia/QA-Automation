@@ -1,40 +1,40 @@
-from pages.login_page import LoginPage
-from pages.product_page import productPage
-from playwright.sync_api import sync_playwright, expect
-import pytest
+
 import json
+from pathlib import Path
+
+import pytest
+
+from pages.login_page import LoginPage
 
 
-with open("login_data.json","r") as file:
+DATA_FILE = (
+    Path(__file__).resolve().parents[1]
+    / "test_data"
+    / "login_data.json"
+)
+
+with open(DATA_FILE, "r", encoding="utf-8") as file:
     login_data = json.load(file)
 
-        
-@pytest.mark.parametrize("data",login_data)
-def test_login(page,data):
-    
-    username = data["username"]
-    password = data["password"]
-    expected = data["expected"]
-    expected_message = data["expected_message"]
-    
+
+@pytest.mark.parametrize("data", login_data)
+def test_login(page, data):
     login_page = LoginPage(page)
+
     login_page.open()
-    login_page.login(username, password)
-    product_page = productPage(page)
+    login_page.login(data["username"], data["password"])
 
-    if expected:
-        login_page.verify_text(".title",expected_message=expected_message)
-        # product_page.verify_product_name("Sauce Labs Backpack")
-        # product_page.add_product_to_cart()
-        product_page.add_product_by_name("Sauce Labs Backpack")
-        # product_page.add_product_by_name("Sauce Labs Bike Light") 
-        product_page.verify_cart_value("1")
+    if data["expected"]:
+        login_page.verify_login_success()
+    else:
+        login_page.verify_login_error(data["expected_message"])
 
-    elif username == "" and password == "":
-            login_page.verify_text("[data-test='error']",expected_message=expected_message)
-            print("Login failed as expected for empty username and password")
-                
-    elif not expected:
-        login_page.verify_text("[data-test='error']",expected_message=expected_message)
-        print("Login failed as expected for user:", username)
-    
+
+def test_logout(page):
+    login_page = LoginPage(page)
+
+    login_page.open()
+    login_page.login("standard_user", "secret_sauce")
+    login_page.verify_login_success()
+
+    login_page.logout()
